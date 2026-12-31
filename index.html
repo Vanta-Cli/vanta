@@ -4,70 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vanta for Minecraft Bedrock</title>
-<meta name="description" content="Vanta is a client for Minecraft Bedrock on Windows: new skies, 3D knives, magic cards, kill effects and more FPS.">
+<meta name="description" content="Vanta is a client for Minecraft Bedrock on Windows: new skies, 3D knives, magic cards, a full HUD and more FPS.">
 <meta property="og:title" content="Vanta for Minecraft Bedrock">
-<meta property="og:description" content="New skies, 3D knives, kill effects and more FPS. Windows PC.">
+<meta property="og:description" content="New skies, 3D knives, a full HUD and more FPS. Windows PC.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#e9d9ff">
+<meta property="og:image" content="https://vanta-cli.github.io/vanta/media/blackhole.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090b">
 <link rel="icon" href="favicon.png">
-<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/blackhole.jpg" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top">
-<header class="wrap">
-  <a class="brand" href="#"><img src="media/logo.png" alt="" width="34" height="34">Vanta</a>
-  <nav aria-label="Page"><a href="#fps">FPS</a><a href="#features">Features</a><a href="#install">Install</a><a href="#questions">Questions</a></nav>
+<header>
+  <a class="brand" href="#top"><img src="media/logo.png" alt="" width="30" height="30">Vanta</a>
+  <nav aria-label="Page"><a href="#fps">FPS</a><a href="#menu">Menu</a><a href="#modules">Modules</a><a href="#questions">Questions</a></nav>
+  <a class="get small" data-get href="#install">Download</a>
 </header>
-<section class="wrap hero">
-  <h1>A new look for Minecraft&nbsp;Bedrock</h1>
-  <div>
-    <p>Vanta adds skies, 3D knives, kill effects and extra FPS to your game. Other players see nothing.</p>
-    <a class="button" data-get href="#install">Download for Windows</a>
+
+<section class="hero" id="top">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="pitch">
+    <h1>Put a black hole over your base.</h1>
+    <p>Vanta is a client for Minecraft Bedrock on Windows. New skies, 3D knives, a full HUD and more FPS. Other players see none of it.</p>
+    <a class="get" data-get href="#install">Download for Windows</a>
+    <p class="hint">Press <kbd>Right Shift</kbd> to hide the menu, like in game.</p>
+  </div>
+  <ul class="active" id="active" aria-hidden="true"></ul>
+  <div class="hud" id="hud" aria-hidden="true">
+    <div class="keys"><i data-k="KeyW">W</i><i data-k="KeyA">A</i><i data-k="KeyS">S</i><i data-k="KeyD">D</i><i data-k="Space"></i></div>
+    <p class="count"><b id="rate">60</b> FPS on this page</p>
+  </div>
+  <div class="panel" id="panel" role="group" aria-label="Try the effects">
+    <div class="grip" id="grip"><span>Visual</span><svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M1 2h14M1 8h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div id="rows"></div>
   </div>
 </section>
-<div class="reel" id="reel" role="group" aria-label="Effects, filmed in the real game"></div>
-</div>
 
 <main>
-<section class="wrap fps" id="fps">
+<section class="wrap" id="fps">
   <h2>More frames where it gets crowded</h2>
   <p class="lead">Mobs, chests and signs hidden behind walls are no longer drawn, so your PC has less to do.</p>
-  <div class="gains">
-    <div class="gain">
-      <p class="big">+44%</p>
-      <h3>About 580 chests and signs behind a wall</h3>
-      <p class="bar" style="--w:69.2%"><i></i><span>364 FPS without</span></p>
-      <p class="bar on" style="--w:100%"><i></i><span>526 FPS with Vanta</span></p>
-    </div>
-    <div class="gain">
-      <p class="big">+28%</p>
-      <h3>144 mobs behind a wall</h3>
-      <p class="bar" style="--w:34.8%"><i></i><span>183 FPS without</span></p>
-      <p class="bar on" style="--w:44.5%"><i></i><span>234 FPS with Vanta</span></p>
-    </div>
+  <div class="test">
+    <h3>About 580 chests and signs behind a wall</h3>
+    <p class="bar" style="--w:69.2%"><i></i><b>364</b> without</p>
+    <p class="bar on" style="--w:100%"><i></i><b>526</b> <span>with</span> Vanta</p>
   </div>
-  <p class="note">Our own tests on one gaming PC at 1080p. Yours will differ, and big visual effects cost some FPS.</p>
+  <div class="test">
+    <h3>144 mobs behind a wall</h3>
+    <p class="bar" style="--w:34.8%"><i></i><b>183</b> without</p>
+    <p class="bar on" style="--w:44.5%"><i></i><b>234</b> <span>with</span> Vanta</p>
+  </div>
+  <p class="note">Average FPS in our own tests, on one gaming PC at 1080p. Yours will differ, and big visual effects cost some FPS.</p>
 </section>
 
-<section class="menu" id="features">
+<section class="shot" id="menu">
   <div class="wrap">
-    <h2>Eight favourites, one flick away</h2>
-    <p class="lead">Pin modules to the quick wheel. Hold R, push the mouse, let go. You keep running the whole time.</p>
+    <div class="side">
+      <h2>One menu, on Right Shift</h2>
+      <p class="lead">Every module is a Minecraft item. Click it to switch it on, and its settings open next to it.</p>
+      <dl>
+        <div><dt>Quick wheel</dt><dd>Hold R, push the mouse, let go. You keep running the whole time.</dd></div>
+        <div><dt>Your HUD</dt><dd>Drag FPS, CPS, keystrokes and coordinates anywhere.</dd></div>
+        <div><dt>Profiles</dt><dd>One setup to build, another to fight.</dd></div>
+      </dl>
+    </div>
     <img src="media/menu.png" width="1152" height="744" loading="lazy" alt="Vanta's in-game menu: a grid of modules, each shown as a Minecraft item, with settings on the right">
-    <dl>
-      <div><dt>Ghost race</dt><dd>Run a course once, then race your own best time.</dd></div>
-      <div><dt>Musical hits</dt><dd>Every hit plays a note, and your combo climbs the scale.</dd></div>
-      <div><dt>Tape measure</dt><dd>Aim at two blocks and read the size between them.</dd></div>
-      <div><dt>Way back</dt><dd>A line of light leads you out of the cave.</dd></div>
-      <div><dt>Your HUD</dt><dd>FPS, CPS, keystrokes, coordinates, combo. Drag them anywhere.</dd></div>
-      <div><dt>Everyday tools</dt><dd>Zoom, full bright, custom crosshair, shaders, auto sprint.</dd></div>
-    </dl>
   </div>
+</section>
+
+<section class="mods" id="modules">
+  <div class="about">
+    <h2>Pick your modules</h2>
+    <canvas id="demo" aria-hidden="true"></canvas>
+    <div id="about"><h3></h3><p></p></div>
+  </div>
+  <ul id="list"></ul>
 </section>
 
 <section class="wrap" id="install">
-  <h2>Playing in a minute or two</h2>
+  <h2>In game in a minute or two</h2>
   <ol>
     <li><h3>Open Vanta-Setup.exe</h3><p>No administrator rights. If Windows asks for .NET 10, accept: the launcher needs it.</p></li>
     <li><h3>Press Play</h3><p>The launcher starts Minecraft and adds Vanta to it.</p></li>
@@ -89,12 +106,13 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <h2>Your world is waiting</h2>
-    <a class="button" data-get href="#install">Download for Windows</a>
-    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  <div>
+    <h2>Your sky is still empty</h2>
+    <a class="get" data-get href="#install">Download for Windows</a>
   </div>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 </footer>
+<script src="demos.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
