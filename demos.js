@@ -138,10 +138,9 @@ const demos = (() => {
   const lane = new Set(); for (let i = 0; i < 400; i++) { const [x, z] = lap(i / 400); lane.add(Math.round(x) + ',' + Math.round(z)); }
   const heading = (f, k, d) => { const a = f(k), b = f(k + d); return Math.atan2(b[1] - a[1], b[0] - a[0]); };
   const put = (x, y, s = 1) => { g.translate(x, y); g.scale(s, s); };
-  const chart = paint(26, 26, (x, z) => { const v = Math.sin(x * .31 + 1) + Math.cos(z * .28 - x * .1) + .25 * rough(x, z); return blend(v > 1.25 ? [58, 98, 214] : v > 1 ? [226, 212, 150] : v < -.6 ? [46, 104, 36] : [110, 166, 58], [0, 0, 0], .12 * rough(z, x) + (rough(x, z + 9) > .82 ? .14 : 0)); });
 
   const all = {
-    'Custom crosshair': () => {
+    'Crosshair': () => {
       S = 48; g.save(); g.translate(0, -23); world(4, 4, { actors: [{ x: 2, z: 2, draw: () => man(2, 0, 2, PI / 4, { look: .25 * Math.sin(t * .8) }) }], after: (x, z) => { if (x === 0 && z === 2 || x === 3 && z === 0) flower(x, 0, z); } }); g.restore();
       const n = Math.floor(t / 1.5), k = ease((t / 1.5 % 1) * 4), gap = 12 + 10 * Math.exp(-(t / 1.5 % 1) * 5), c = blend(MINT, BLUE, (n % 4) / 3), y = -4;
       const shape = () => {
@@ -230,11 +229,13 @@ const demos = (() => {
       put(0, 322); tag(`${(.62 + .3 * Math.sin(t * .7)).toFixed(2)} s ahead of your ghost`, 0, 14);
     },
     'Path map': () => {
-      const s = 340; g.save(); g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, 14); g.clip(); g.drawImage(chart, -s / 2, -s / 2, s, s);
-      const p = [[-120, 110], [-80, 40], [-20, 60], [10, 0], [-40, -50], [20, -100], [90, -70], [80, 10], [120, 60]], k = ease((t % 6) / 5), pts = Array.from({ length: 81 }, (_, i) => along(p, k * i / 80)), line = () => { pts.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...q)); g.stroke(); };
-      glow([6, 14, 14], 11, line, 0); glow([255, 255, 255], 5, line, 8); g.restore();
-      for (const [x, y, c] of [[-120, 110, BLUE], [20, -100, [255, 196, 72]]]) { g.fillStyle = '#060a0c'; g.beginPath(); g.arc(x, y, 13, 0, TAU); g.fill(); g.fillStyle = rgb(c); g.beginPath(); g.arc(x, y, 9, 0, TAU); g.fill(); }
-      const e = pts[80]; g.fillStyle = '#fff'; g.fillRect(e[0] - 18, e[1] - 18, 36, 36); badge(e[0], e[1], 30);
+      const s = 340, h = s / 2, p = [[-150, 130], [-90, 50], [-20, 70], [20, 0], [-40, -60], [30, -120], [120, -80], [100, 20], [170, 80]], k = .08 + .92 * ease((t % 7) / 6), pts = Array.from({ length: 121 }, (_, i) => along(p, k * i / 120)), me = pts[120], was = pts[117], on = ([x, y]) => [(x - me[0]) * 1.15, (y - me[1]) * 1.15];
+      g.save(); g.beginPath(); g.roundRect(-h, -h, s, s, 18); g.fillStyle = '#11171c'; g.fill(); g.clip(); g.strokeStyle = '#ffffff12'; g.lineWidth = 1.5; g.beginPath(); for (let i = 1; i < 4; i++) { const q = -h + s * i / 4; g.moveTo(q, -h); g.lineTo(q, h); g.moveTo(-h, q); g.lineTo(h, q); } g.stroke();
+      glow(MINT, 6, () => { pts.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...on(q))); g.stroke(); }, 14);
+      const o = on(p[0]); g.fillStyle = '#ffc846'; g.beginPath(); g.arc(...o, 9, 0, TAU); g.fill();
+      for (const [x, y, c] of [[60, -170, '#5ca8ff'], [-60, 0, '#f573bd']]) { let q = on([x, y]); const over = Math.max(...q.map(Math.abs)) / (h - 20); if (over > 1) q = q.map(v => v / over); for (const [r, f] of [[14, '#000000aa'], [10, c]]) { g.fillStyle = f; g.beginPath(); g.moveTo(q[0], q[1] - r); g.lineTo(q[0] + r, q[1]); g.lineTo(q[0], q[1] + r); g.lineTo(q[0] - r, q[1]); g.fill(); } }
+      g.restore(); say('N', 0, -h + 22, 20); g.rotate(Math.atan2(me[1] - was[1], me[0] - was[0]) + PI / 2);
+      for (const [r, f] of [[1.35, '#000000c8'], [1, '#fff']]) { g.fillStyle = f; g.beginPath(); g.moveTo(0, -18 * r); g.lineTo(12 * r, 13 * r); g.lineTo(0, 7 * r); g.lineTo(-12 * r, 13 * r); g.fill(); }
     },
     'Auto sprint': () => {
       S = 40; put(-24, -66); const v = t * 5.5, o = Math.floor(v), f = v - o;

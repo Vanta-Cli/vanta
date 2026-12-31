@@ -104,7 +104,7 @@
 
   const mods = [
     ['Colour blind aid', 'Shifts colours that are hard to tell apart.'],
-    ['Custom crosshair', 'Choose its shape, size and colour.'],
+    ['Crosshair', 'Choose its shape, size and colour.'],
     ['Musical hits', 'Every hit you land plays a note, and your combo climbs the scale.'],
     ['Tape measure', 'Aim at two blocks and read the size between them.'],
     ['Quick wheel', 'Hold the key, push the mouse towards a module, let go. You keep walking meanwhile.'],
